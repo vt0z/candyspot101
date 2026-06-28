@@ -46,8 +46,8 @@
     align-items:center;
     gap:24px;
   }
-  .nav-logo{ justify-self:center; }
-  .nav-logo img{ height:130px; display:block; }
+  .nav-logo{ justify-self:center; min-width:0; }
+  .nav-logo img{ height:130px; width:auto; max-width:100%; object-fit:contain; display:block; }
   @media (min-width:900px){ .nav-logo img{ height:160px; } }
   .nav-links{
     display:none;
@@ -66,6 +66,32 @@
   }
   .nav-link:hover{ color:var(--pink); }
   .nav-link:focus-visible{ outline:2px solid var(--teal); outline-offset:4px; border-radius:2px; }
+  .nav-toggle{
+    position:absolute; right:24px; top:50%; transform:translateY(-50%);
+    display:flex; align-items:center; justify-content:center;
+    width:44px; height:44px; border-radius:50%; border:none; cursor:pointer;
+    background:rgba(13,35,69,.06); color:var(--navy);
+    transition:background .25s ease, transform .25s ease;
+  }
+  .nav-toggle:hover{ background:rgba(13,35,69,.12); }
+  .nav-toggle:focus-visible{ outline:2px solid var(--teal); outline-offset:3px; }
+  @media (min-width:900px){ .nav-toggle{ display:none; } }
+  .nav-mobile-menu{
+    display:none;
+    flex-direction:column;
+    max-width:1240px; margin:0 auto;
+    padding:8px 0 4px;
+  }
+  .nav-mobile-menu.is-open{ display:flex; }
+  @media (min-width:900px){ .nav-mobile-menu{ display:none !important; } }
+  .nav-mobile-link{
+    padding:14px 4px;
+    font-size:18px; font-weight:800; letter-spacing:.02em;
+    color:var(--navy);
+    border-top:1px solid rgba(13,35,69,.08);
+    transition:color .25s ease;
+  }
+  .nav-mobile-link:hover{ color:var(--pink); }
   /* ===== hero — bold full-bleed gradient ===== */
   .hero{
     position:relative;
@@ -300,6 +326,12 @@
     transition:box-shadow .3s ease, transform .3s ease;
   }
   .newsletter-input:focus-visible{ outline:none; box-shadow:0 0 0 3px rgba(255,255,255,.6), 0 12px 24px -10px rgba(13,35,69,.3); }
+  [data-fs-success], [data-fs-error]{
+    background:transparent !important; border:none !important; border-radius:0 !important;
+    padding:0 !important; margin:14px 0 0 !important; width:auto !important; max-width:none !important;
+    color:#fff !important; font-family:'Quicksand',sans-serif !important; font-size:13.5px !important;
+    font-weight:700 !important; text-align:center !important; box-shadow:none !important;
+  }
 
   /* ===== footer ===== */
   .site-footer{
@@ -353,6 +385,15 @@
         <a href="#faq" class="nav-link">FAQ &amp; Updates</a>
         <a href="#about" class="nav-link">Contact</a>
       </div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-mobile-menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+      </button>
+    </div>
+    <div class="nav-mobile-menu" id="nav-mobile-menu">
+      <a href="#home" class="nav-mobile-link">Home</a>
+      <a href="#aisle" class="nav-mobile-link">Candy Aisle</a>
+      <a href="#faq" class="nav-mobile-link">FAQ &amp; Updates</a>
+      <a href="#about" class="nav-mobile-link">Contact</a>
     </div>
   </nav>
 
@@ -715,6 +756,23 @@
 
     } catch (e) {
       console.error("Shader background failed to load, falling back to CSS gradient.", e);
+    }
+  </script>
+
+  <script>
+    const navToggle = document.getElementById("nav-toggle");
+    const navMobileMenu = document.getElementById("nav-mobile-menu");
+    if (navToggle && navMobileMenu) {
+      navToggle.addEventListener("click", () => {
+        const isOpen = navMobileMenu.classList.toggle("is-open");
+        navToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+      navMobileMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navMobileMenu.classList.remove("is-open");
+          navToggle.setAttribute("aria-expanded", "false");
+        });
+      });
     }
   </script>
 

@@ -7,3 +7,5 @@ shadcn-app/node_modules/
 shadcn-app/.next/
 shadcn-app/tsconfig.tsbuildinfo
 shadcn-app/dev-log.txt
+
+.vercel
